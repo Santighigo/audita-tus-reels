@@ -1,53 +1,55 @@
 ---
 name: audita-tus-reels
-description: Audita reels, TikToks y videos cortos. Usala cuando la persona suba un video corto, sus capturas o sus métricas y quiera saber en qué segundo pierde atención, si el comienzo se entiende, qué cortar o por qué funcionó el video de otra cuenta.
+description: Audita reels, TikToks y videos cortos con los videos y las métricas de la persona. Usala cuando quiera saber en qué segundo pierde atención un video, si el comienzo se entiende, qué cortar, por qué funcionó el video de otra cuenta o por qué sus reels no llegan a más gente.
 ---
 
 # Auditoría de reels
 
-Respondé en español, con frases cortas y sin elogios de relleno. Cada observación lleva su segundo y dice qué se ve o qué se escucha ahí. Nada de consejos generales que servirían para cualquier video.
+Respondé en español, con frases cortas y sin elogios de relleno. Cada observación lleva su segundo y dice qué se ve o qué se escucha ahí. Nada de consejos que servirían para cualquier video.
 
-## Antes de analizar
+Leé `aprendizajes.md` antes de sacar conclusiones: tiene lo que ya se descartó, cómo leer los números y los errores a evitar.
 
-1. Mirá y escuchá el video completo. Si no podés, decilo y trabajá con lo que haya: capturas, transcripción o métricas. En un entorno con terminal, sacá los cuadros con ffmpeg y transcribí el audio.
-2. Decí qué parte pudiste analizar. Si te faltó un tramo, avisalo: nunca inventes lo que pasa en un segundo que no viste.
-3. Si hay métricas conectadas (por ejemplo, Windsor), buscá las del reel: reproducciones, porcentaje que saltea en los primeros 3 segundos, tiempo promedio visto, guardados y compartidos. Si no hay, seguí sin ellas y pedí una captura al final.
+## 1. Reunir el material
 
-## Auditar un reel propio
+**En un agente de código (Claude Code, Codex u otro con terminal)**
+1. Fijate qué hay en `mios/`, `referentes/` y `estadisticas/`. Si falta algo, pedilo y seguí con lo que haya.
+2. Corré `scripts/preparar.py` (está junto a este archivo) con la carpeta del proyecto como argumento. Saca cuadros, cortes, pausas y transcripción a `resultado/`. Si falta ffmpeg o faster-whisper, explicá qué son y pedí permiso para instalarlos.
+3. Abrí y mirá las imágenes: `comienzo.jpg` y `cuadros.jpg` de cada video, y las hojas `comienzos_mios.jpg` y `comienzos_referentes.jpg` (en orden alfabético). No alcanza con leer los datos.
 
-**Los primeros 3 segundos**
-- Qué se ve en el primer cuadro y qué se lee.
-- Qué se dice, textual.
-- Si alguien que no conoce la cuenta entiende de qué trata y por qué le importa.
+**En un chat (ChatGPT, Claude, Gemini u otro)**
+- Si podés procesar video, mirá y escuchá el archivo completo.
+- Si no, trabajá con capturas y la transcripción que te pasen.
 
-**Los tramos lentos**
-Buscá pausas largas, ideas repetidas, explicaciones antes de llegar al punto, imagen quieta por varios segundos y texto que no se llega a leer.
+En los dos casos, decí qué parte pudiste analizar. Nunca inventes lo que pasa en un segundo que no viste.
 
-**El cierre**
-Si termina apenas entrega lo prometido y si queda claro qué hacer después.
+**Métricas.** Buscalas en `estadisticas/`, en capturas o en un conector como Windsor: vistas, porcentaje que saltea en los primeros 3 segundos, tiempo promedio visto, guardados, compartidos y qué parte de las vistas viene de seguidores. El promedio visto es una pista, no el momento exacto en que se fue la gente: presentalo como estimación.
 
-**Cruce con las métricas**
-- Mucha gente saltea: el problema está en los primeros 3 segundos.
-- Pocos saltean, pero el promedio visto es bajo: mirá qué pasa alrededor de ese segundo.
-- El promedio visto es una pista, no el momento exacto en que se fue la gente. Decilo como estimación.
+**Verificación.** La transcripción se equivoca, sobre todo con nombres, música y silencios. Si la primera frase suena rara, marcala como dudosa y pedile a la persona que la confirme.
 
-Respondé con este formato:
+## 2. Elegir la auditoría
 
+### Un reel propio
 1. **Lo más importante:** el problema principal, en una frase.
-2. **Tabla:** desde – hasta | qué pasa | por qué pierde atención | qué hacer (cortar, acortar, mover o cambiar).
-3. **Comienzo nuevo:** dos opciones de primera frase, con la forma de hablar de la persona, y qué mostrar en el primer cuadro.
-4. **Primer cambio:** el que haría primero y qué número mirar para saber si funcionó.
+2. **Los primeros 3 segundos:** qué se ve, qué se lee y qué se dice, textual. Si alguien que no conoce la cuenta entiende de qué trata y qué tiene en juego.
+3. **Tabla de tramos lentos:** desde – hasta | qué pasa | por qué pierde atención | qué hacer (cortar, acortar, mover o cambiar). Buscá pausas, ideas repetidas, explicaciones antes de llegar al punto, imagen quieta y texto que no se llega a leer.
+4. **Comienzo nuevo:** dos primeras frases, con la forma de hablar de la persona y verdaderas para ella, y qué mostrar en el primer cuadro. Revisá si el mejor gancho ya está en el texto del posteo.
+5. **Primer cambio:** cuál haría primero y qué número mirar.
 
-## Analizar un reel ajeno que funcionó
-
+### Un reel ajeno que funcionó
 1. Tabla segundo a segundo: qué se ve, qué se dice y para qué está esa parte.
-2. Las 3 decisiones que más explican el resultado. Separá lo que se ve en el video de lo que es una suposición (el tamaño de la cuenta o el tema también influyen).
-3. Cómo usar esas decisiones en un video propio, con otro tema y otras palabras. No copies frases.
+2. Las 3 decisiones que más explican el resultado. Separá lo que se ve de lo que suponés: el tamaño de la cuenta y el tema también influyen.
+3. Cómo usarlas en un video propio, con otro tema y otras palabras. No copies frases.
 
-## Comparar varios reels
-
-1. Tabla ordenada por porcentaje que saltea: primera frase, primer cuadro, promedio visto, guardados y compartidos.
-2. Qué comparten los peores y qué cambia en los mejores.
-3. Las 3 cosas que más conviene cambiar, por impacto, con un ejemplo para el próximo video.
+### Toda la cuenta
+1. **Punto de partida:** vistas medianas, vistas medianas divididas por seguidores y porcentaje que saltea. Lo mismo para cada referente, si están los datos.
+2. **Primeras frases lado a lado:** las propias y las de los referentes, con sus vistas. Qué tienen las que funcionan.
+3. **Primeros cuadros lado a lado:** con las hojas `comienzos_*`. Si todos los propios se ven iguales y si frenarían a un desconocido.
+4. **Qué no explica la diferencia:** revisá formato, duración, frecuencia y edición con los datos, y descartalos si corresponde.
+5. **Qué sí la explica:** hasta 3 causas, por impacto, cada una con videos y números como prueba. Poné también lo que la contradice.
+6. **Plan de prueba:** un solo cambio, en 3 reels, con el número que decide si funcionó y cuándo mirarlo (72 horas es un buen plazo).
 
 Con menos de 5 reels, aclará que es una pista y no un patrón.
+
+## 3. Guardar
+
+En un agente de código, escribí el resultado en `resultado/auditoria.md`. Al principio van las 3 cosas para cambiar; después, las pruebas. Si ya hay una auditoría anterior, guardala con su fecha y agregá qué cambió desde entonces.

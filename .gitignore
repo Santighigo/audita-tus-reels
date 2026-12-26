@@ -1,0 +1,8 @@
+mios/*
+referentes/*
+estadisticas/*
+!*/.gitkeep
+resultado/
+.venv/
+__pycache__/
+.DS_Store

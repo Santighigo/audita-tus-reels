@@ -1,66 +1,62 @@
 # Auditá tus reels con IA
 
-Subís tu reel, la IA lo mira y te dice en qué segundo se pone lento, si el comienzo se entiende y qué cortar. Si además le conectás tus métricas de Instagram, cruza lo que ve con lo que hizo la gente.
+La IA mira tus videos, los cruza con tus métricas y te dice en qué segundo se ponen lentos, si el comienzo se entiende y qué cambiar primero. También analiza un video ajeno que funcionó, segundo a segundo.
 
-## Qué necesitás
+Es el mismo proceso que usamos para auditar nuestra cuenta, con [lo que aprendimos y los errores que cometimos](audita-tus-reels/aprendizajes.md).
 
-- El archivo de tu reel (el video, no el link de Instagram).
-- **ChatGPT con un plan pago**, para que mire el video entero con GPT-6.3 Astra. Con Claude también se puede: mirá la parte de abajo.
-- Tu cuenta de Instagram en modo profesional (creador o empresa), solo si querés sumar las métricas.
+## Elegí dónde usarlo
 
-## Paso 1. Subí la auditoría a tu IA
+| | Agente de código | Chat |
+|---|---|---|
+| **Cuáles** | Claude Code, Codex u otro con acceso a una carpeta | ChatGPT, Claude, Gemini |
+| **Para qué** | Auditar toda tu cuenta y compararla con otras | Revisar un reel puntual |
+| **Qué hace** | Saca los cuadros, transcribe, cuenta cortes y pausas, y compara todos los videos | Mira el video o las capturas que le pasás |
 
-Es un archivo con las instrucciones, así no tenés que explicarle todo cada vez.
+**Recomendado: el agente de código.** Trabaja sobre los archivos, así que puede revisar muchos videos juntos y mostrarte de dónde sale cada conclusión.
 
-**En ChatGPT**
-1. Descargá [`SKILL.md`](audita-tus-reels/SKILL.md) con el botón de descarga.
-2. Creá un proyecto llamado "Auditoría de reels" y subí el archivo ahí.
+## Con un agente de código
 
-**En Claude**
-1. Descargá [`audita-tus-reels.zip`](audita-tus-reels.zip), sin descomprimirlo.
-2. Entrá a [Personalizar › Skills](https://claude.ai/customize/skills), tocá **+**, después crear una skill y subí el zip.
-
-## Paso 2. Conectá tus métricas (opcional)
-
-1. Creá una cuenta en [windsor.ai](https://windsor.ai) y conectá tu Instagram. El plan gratis alcanza para una cuenta.
-2. En ChatGPT, sumá el plugin "Instagram by Windsor.ai". En Claude, agregá Windsor.ai desde los conectores.
-
-Windsor te da las reproducciones, el tiempo promedio que miran y el porcentaje que saltea en los primeros 3 segundos. No da el segundo exacto en que se va cada persona: eso lo estima la IA al mirar el video.
-
-Si no querés conectar nada, pasale una captura de las estadísticas del reel.
-
-## Paso 3. Pedile el análisis
-
-Subí el video en el mismo chat y pegá el que necesites.
-
-**Tu reel**
+1. Descargá este repositorio (**Code › Download ZIP**) y descomprimilo.
+2. Poné los videos en las carpetas:
+   - `mios/`: tus últimos 10 reels.
+   - `referentes/`: 3 reels con muchas vistas de 3 cuentas de tu rubro, de un tamaño parecido al tuyo. Podés grabar la pantalla del celular.
+   - `estadisticas/`: capturas o una tabla con tus métricas.
+3. Abrí la carpeta con tu agente y pegá esto:
 
 ```
-Auditá este reel con las instrucciones de SKILL.md. Decime en qué segundo se vuelve aburrido, si lo que digo en los primeros 3 segundos se entiende y qué mejorarías. Cruzalo con mis métricas de Instagram.
+Auditá mi cuenta con los videos y las estadísticas de esta carpeta.
+Seguí el proceso de AGENTS.md y guardá el resultado en resultado/auditoria.md.
 ```
 
-**Al revés: un reel de tu rubro que funcionó**
+El agente lee las instrucciones solo. Si le falta ffmpeg o faster-whisper, que son gratis, te va a pedir permiso para instalarlos.
+
+**Para un solo reel:**
 
 ```
-Este reel es de otra cuenta de mi rubro y funcionó muy bien. Con las instrucciones de SKILL.md, explicame por qué, segundo a segundo, y qué puedo usar en mi próximo video sin copiarlo.
+Auditá mios/NOMBRE.mp4: en qué segundo se vuelve aburrido, si lo que digo en los primeros 3 segundos se entiende y qué mejorarías.
 ```
 
-**Todos tus reels juntos**
+**Al revés, un reel ajeno:**
 
 ```
-Con las instrucciones de SKILL.md, compará mis reels de los últimos 30 días: qué tienen en común los que más gente saltea y qué cambia en los que más miran. Decime las 3 cosas que más me conviene cambiar.
+Explicame por qué funcionó referentes/NOMBRE.mp4, segundo a segundo, y qué puedo usar en mi próximo video sin copiarlo.
 ```
 
-Para el video de otra cuenta, grabá la pantalla del celular mientras se reproduce.
+## En el chat
 
-## Si usás Claude
+Los pedidos son los mismos, pero adjuntás el video en lugar de escribir el nombre del archivo.
 
-El chat de Claude no acepta videos. Tenés dos opciones:
+- **ChatGPT:** creá un proyecto y subí [`SKILL.md`](audita-tus-reels/SKILL.md) y [`aprendizajes.md`](audita-tus-reels/aprendizajes.md). Para que mire el video entero con GPT-6.3 Astra necesitás un plan pago.
+- **Claude:** subí [`audita-tus-reels.zip`](audita-tus-reels.zip), sin descomprimir, en [Personalizar › Skills](https://claude.ai/customize/skills). El chat no acepta videos: pasale capturas y el texto de lo que decís.
+- **Gemini u otra IA:** adjuntá los mismos dos archivos junto con el video o las capturas.
 
-- **En el chat:** pasale capturas de los segundos 0, 1 y 3, una cada 5 segundos del resto, y el texto de lo que decís.
-- **Con Claude Code:** dejá el video en una carpeta y pedile la auditoría. Saca las capturas y transcribe el audio solo.
+## Tus métricas
 
-## Antes de cambiar tu video
+- **Con Windsor:** creá una cuenta en [windsor.ai](https://windsor.ai), conectá tu Instagram (en modo creador o empresa) y sumalo a tu IA como conector o plugin.
+- **Sin Windsor:** sacá captura de las estadísticas de cada reel.
 
-- Mirá el segundo que te marca antes de cortar. La IA puede equivocarse o no analizar el video completo.
-- Cambiá una sola cosa por vez. Publicá 3 videos con ese cambio y compará cuánta gente saltea en los primeros 3 segundos. Si baja, el cambio sirve.
+Windsor da las vistas, el tiempo promedio visto y el porcentaje que saltea en los primeros 3 segundos. No da el segundo exacto en que se va cada persona: eso lo estima la IA al mirar el video.
+
+## Después de la auditoría
+
+Mirá el segundo que te marca antes de cortar, porque la IA se puede equivocar. Cambiá una sola cosa, publicá 3 videos con ese cambio y compará cuánta gente saltea. Si baja, el cambio sirve.
